@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaTrend - Online Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f5ef;color:#17231e}
+header{background:#183d31;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:30px}
+nav{padding:12px;text-align:center}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px;background:#183d31;color:white;font-weight:bold}
+.hero{text-align:center;padding:45px 20px;background:#e3eadf}
+.hero h2{font-size:34px}
+.hero p{color:#526057;line-height:1.5}
+.products{max-width:1000px;margin:30px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:white;border-radius:14px;padding:15px;text-align:center;box-shadow:0 2px 9px #0001}
+.photo{font-size:65px;background:#edf1e9;padding:25px;border-radius:10px}
+.card h3{font-size:17px}
+.card p{color:#68756e;font-size:14px}
+.price{font-weight:bold;margin:12px}
+.cart{background:white;padding:20px;margin:25px auto;max-width:1000px;border-radius:12px}
+footer{text-align:center;background:#183d31;color:white;padding:25px;margin-top:35px}
+.lang{background:white;color:#183d31}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NovaTrend</h1>
+<p>Produkte praktike për çdo ditë</p>
+<button class="lang" onclick="changeLang()">Deutsch / Shqip</button>
+</header>
+
+<section class="hero">
+<h2 id="welcome">Mirë se vini në NovaTrend!</h2>
+<p id="intro">Produkte praktike për shtëpi, veturë dhe përditshmëri.</p>
+</section>
+
+<main class="products">
+<h2 id="title">Produktet tona</h2>
+<div class="grid" id="products"></div>
+</main>
+
+<section class="cart">
+<h2 id="cartTitle">Shporta ime</h2>
+<div id="cart">Shporta është bosh.</div>
+<br>
+<button onclick="order()" id="orderButton">Porosit në WhatsApp</button>
+</section>
+
+<footer>
+<h3>NovaTrend</h3>
+<p>Kosovë 🇽🇰 | Gjermani 🇩🇪</p>
+<p>WhatsApp: +383 458 65786</p>
+<p>Transporti dhe disponueshmëria konfirmohen para porosisë.</p>
+</footer>
+
+<script>
+let german=false;
+let basket=[];
+
+const items=[
+{sq:"Organizues për sirtarë",de:"Schubladen-Organizer",emoji:"🧺"},
+{sq:"Organizues për bagazh",de:"Kofferraum-Organizer",emoji:"🚗"},
+{sq:"Heqës i qimeve të kafshëve",de:"Tierhaar-Entferner",emoji:"🐾"},
+{sq:"Kuti organizimi për kuzhinë",de:"Küchen-Aufbewahrungsboxen",emoji:"🍱"}
+];
+
+function render(){
+document.getElementById("products").innerHTML=items.map((p,i)=>`
+<div class="card">
+<div class="photo">${p.emoji}</div>
+<h3>${german?p.de:p.sq}</h3>
+<p>${german?"Preis auf Anfrage":"Çmimi konfirmohet para porosisë"}</p>
+<button onclick="add(${i})">${german?"Hinzufügen":"Shto në shportë"}</button>
+</div>`).join("");
+
+document.getElementById("cart").innerHTML=basket.length?
+basket.map(i=>items[i][german?"de":"sq"]).join("<br>"):
+(german?"Warenkorb ist leer.":"Shporta është bosh.");
+}
+
+function add(i){
+basket.push(i);
+render();
+}
+
+function order(){
+if(!basket.length){
+alert(german?"Bitte Produkt hinzufügen":"Shto një produkt fillimisht");
+return;
+}
+let message=(german?"Hallo, ich möchte bestellen:\n":"Përshëndetje, dua të porosis:\n")+
+basket.map(i=>items[i][german?"de":"sq"]).join("\n");
+window.open("https://wa.me/38345865786?text="+encodeURIComponent(message),"_blank");
+}
+
+function changeLang(){
+german=!german;
+document.getElementById("welcome").innerText=german?"Willkommen bei NovaTrend!":"Mirë se vini në NovaTrend!";
+document.getElementById("intro").innerText=german?"Praktische Produkte für Zuhause, Auto und Alltag.":"Produkte praktike për shtëpi, veturë dhe përditshmëri.";
+document.getElementById("title").innerText=german?"Unsere Produkte":"Produktet tona";
+document.getElementById("cartTitle").innerText=german?"Mein Warenkorb":"Shporta ime";
+document.getElementById("orderButton").innerText=german?"Per WhatsApp bestellen":"Porosit në WhatsApp";
+render();
+}
+
+render();
+</script>
+
+</body>
+</html>
